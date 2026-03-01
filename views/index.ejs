@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+
+    <main class="container homepage">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Insights for the <span class="gradient-text">Modern Developer</span></h1>
+                <p>Exploring the cutting-edge of technology, one post at a time.</p>
+            </div>
+        </div>
+
+        <section class="post-feed">
+            <h2 class="section-title">Latest Articles</h2>
+            <div class="grid">
+                <% if (posts.length===0) { %>
+                    <p class="no-posts">No articles found. Add markdown files to <code>data/posts/</code>.</p>
+                    <% } else { %>
+                        <% posts.forEach(post=> { %>
+                            <article class="card post-card">
+                                <div class="card-content">
+                                    <span class="post-date">
+                                        <%= post.date %>
+                                    </span>
+                                    <h3 class="post-title"><a href="/post/<%= post.slug %>">
+                                            <%= post.title %>
+                                        </a></h3>
+                                    <a href="/post/<%= post.slug %>" class="read-more">Read Article <svg width="20"
+                                            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2">
+                                            <path d="M5 12h14M12 5l7 7-7 7" />
+                                        </svg></a>
+                                </div>
+                            </article>
+                            <% }) %>
+                                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/foot') %>

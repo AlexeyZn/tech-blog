@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+
+    <main class="container article-page">
+        <article class="single-post">
+            <header class="post-header">
+                <h1 class="post-title-main">
+                    <%= post.title %>
+                </h1>
+                <div class="post-meta">
+                    <span class="post-date">Published on <%= post.date %></span>
+                </div>
+            </header>
+
+            <div class="ad-container article-top placeholder">
+                <div class="ad-label">AdSense In-Article Placeholder (Top)</div>
+            </div>
+
+            <div class="post-content markdown-body">
+                <%- post.content %>
+            </div>
+
+            <div class="ad-container article-bottom placeholder">
+                <div class="ad-label">AdSense In-Article Placeholder (Bottom)</div>
+            </div>
+        </article>
+    </main>
+
+    <%- include('partials/foot') %>
